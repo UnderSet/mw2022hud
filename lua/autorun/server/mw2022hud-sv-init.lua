@@ -4,6 +4,8 @@ MsgC(Color(123, 196, 45), "[MW2022HUD] ", Color(0,255,255), "[SV] ",
     Color(255,255,255), "Beginning HUD serverside initialization\n")
 MW2022HUD = MW2022HUD or {}
 
+local dev = GetConVar("developer")
+
 MW2022HUD.MsgC = function(...)
     -- convenience wrapper around MsgC
     MsgC(Color(123, 196, 45), "[MW2022HUD] ", Color(0,255,255), "[SV] ", ...)
