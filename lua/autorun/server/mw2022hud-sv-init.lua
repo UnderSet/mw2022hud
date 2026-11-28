@@ -14,7 +14,7 @@ end
 MW2022HUD.DebugMsgC = function(...)
     -- thin wrapper around MsgC for debug-only text
     if !dev:GetBool() then return end
-    MsgC(Color(123, 196, 45), "[MW2022HUD]", Color(0,255,255), "[SV] ", Color(255,255,0), " <DEBUG> ", ...) 
+    MsgC(Color(123, 196, 45), "[MW2022HUD] ", Color(0,255,255), "[SV]", Color(255,255,0), " <DEBUG> ", ...) 
 end
 
 AddCSLuaFile("mw2022hud/fonts.lua")
