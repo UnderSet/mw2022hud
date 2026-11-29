@@ -262,44 +262,6 @@ MW2022HUD.Ammo.Draw = function()
             weaponData.Reserve > 0 and ReserveGray or LowRed, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
     end
 
-    if MW2022HUD.WeaponExtensions.GetMalfunctioning(MW2022HUD.Weapon) then
-        local reloadkey = string.upper(input.LookupBinding("+reload") or "UNKNOWN")
-
-        surface.SetFont("MW2022Keybinds")
-        local boxw, boxh = select(1, surface.GetTextSize(reloadkey))
-        boxw = boxw + 12 * MW2022HUD.Scale
-        boxh = boxh - 2 * MW2022HUD.Scale
-
-        surface.SetFont("MW2022AmmoNotice")
-        local offsetw = boxw + select(1, surface.GetTextSize("CLEAR MALFUNCTION")) + 5 * MW2022HUD.Scale
-
-        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2 - 1 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, boxw + 2 * MW2022HUD.Scale, boxh + 2 * MW2022HUD.Scale, BackgroundBlack)
-        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2, MW2022HUD.ScreenHeight / 2 + 92 * MW2022HUD.Scale, boxw, boxh, color_white)
-        draw.SimpleText(reloadkey, "MW2022Keybinds", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 5 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, color_black, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
-
-        draw.SimpleTextOutlined("CLEAR MALFUNCTION", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 29 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 88 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
-    elseif weaponData.CurrentMag + weaponData.Reserve <= 0 then
-        draw.SimpleTextOutlined("NO AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowRed, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
-    elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 and weaponData.Reserve <= 0 then
-        draw.SimpleTextOutlined("LOW AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowYellow, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
-    elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 then
-        local reloadkey = string.upper(input.LookupBinding("+reload") or "???")
-
-        surface.SetFont("MW2022Keybinds")
-        local boxw, boxh = select(1, surface.GetTextSize(reloadkey))
-        boxw = boxw + 12 * MW2022HUD.Scale
-        boxh = boxh - 2 * MW2022HUD.Scale
-
-        surface.SetFont("MW2022AmmoNotice")
-        local offsetw = boxw + select(1, surface.GetTextSize("RELOAD")) + 5 * MW2022HUD.Scale
-
-        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2 - 1 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, boxw + 2 * MW2022HUD.Scale, boxh + 2 * MW2022HUD.Scale, BackgroundBlack)
-        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2, MW2022HUD.ScreenHeight / 2 + 92 * MW2022HUD.Scale, boxw, boxh, color_white)
-        draw.SimpleText(reloadkey, "MW2022Keybinds", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 5 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, color_black, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
-
-        draw.SimpleTextOutlined("RELOAD", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 29 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 88 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
-    end
-
     if weaponData.FireModeSupport then
         if MW2022HUD.Ammo.EnableFiremodeNotice:GetBool() and FiremodeNoticeTime > CurTime() then
             local FiremodeColor = Color(255,255,255)
@@ -354,6 +316,44 @@ MW2022HUD.Ammo.Draw = function()
 
         surface.DrawRect(MW2022HUD.RightMargin - 294 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 66 * MW2022HUD.Scale, 1 * MW2022HUD.Scale, 30 * MW2022HUD.Scale)
         draw.SimpleTextOutlined(weaponData.TotalAmmoAlt, "MW2022AmmoSmall", MW2022HUD.RightMargin - 335 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 62 * MW2022HUD.Scale, color_white, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+    end
+
+    if MW2022HUD.WeaponExtensions.GetMalfunctioning(MW2022HUD.Weapon) then
+        local reloadkey = string.upper(input.LookupBinding("+reload") or "UNKNOWN")
+
+        surface.SetFont("MW2022Keybinds")
+        local boxw, boxh = select(1, surface.GetTextSize(reloadkey))
+        boxw = boxw + 12 * MW2022HUD.Scale
+        boxh = boxh - 2 * MW2022HUD.Scale
+
+        surface.SetFont("MW2022AmmoNotice")
+        local offsetw = boxw + select(1, surface.GetTextSize("CLEAR MALFUNCTION")) + 5 * MW2022HUD.Scale
+
+        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2 - 1 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, boxw + 2 * MW2022HUD.Scale, boxh + 2 * MW2022HUD.Scale, BackgroundBlack)
+        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2, MW2022HUD.ScreenHeight / 2 + 92 * MW2022HUD.Scale, boxw, boxh, color_white)
+        draw.SimpleText(reloadkey, "MW2022Keybinds", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 5 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, color_black, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
+
+        draw.SimpleTextOutlined("CLEAR MALFUNCTION", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 29 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 88 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+    elseif weaponData.CurrentMag + weaponData.Reserve <= 0 then
+        draw.SimpleTextOutlined("NO AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowRed, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+    elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 and weaponData.Reserve <= 0 then
+        draw.SimpleTextOutlined("LOW AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowYellow, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+    elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 then
+        local reloadkey = string.upper(input.LookupBinding("+reload") or "???")
+
+        surface.SetFont("MW2022Keybinds")
+        local boxw, boxh = select(1, surface.GetTextSize(reloadkey))
+        boxw = boxw + 12 * MW2022HUD.Scale
+        boxh = boxh - 2 * MW2022HUD.Scale
+
+        surface.SetFont("MW2022AmmoNotice")
+        local offsetw = boxw + select(1, surface.GetTextSize("RELOAD")) + 5 * MW2022HUD.Scale
+
+        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2 - 1 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, boxw + 2 * MW2022HUD.Scale, boxh + 2 * MW2022HUD.Scale, BackgroundBlack)
+        draw.RoundedBox(4, MW2022HUD.ScreenWidth / 2 - offsetw / 2, MW2022HUD.ScreenHeight / 2 + 92 * MW2022HUD.Scale, boxw, boxh, color_white)
+        draw.SimpleText(reloadkey, "MW2022Keybinds", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 5 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 91 * MW2022HUD.Scale, color_black, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
+
+        draw.SimpleTextOutlined("RELOAD", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2 - offsetw / 2 + 29 * MW2022HUD.Scale, MW2022HUD.ScreenHeight / 2 + 88 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
     end
 end
 
