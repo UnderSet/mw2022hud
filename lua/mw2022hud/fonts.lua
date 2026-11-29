@@ -37,6 +37,7 @@ surface.CreateFont("MW2022GamemodeName", {
     font = "Stratum2 BETA Medium",
     size = 18 * MW2022HUD.Scale,
     weight = 15,
+    additive = true
 })
 surface.CreateFont("MW2022GamemodeTime", {
     font = "Stratum2 BETA Medium",
