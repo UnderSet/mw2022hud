@@ -29,7 +29,13 @@ MW2022HUD.Minimap.UpdateLayout = function()
     radar:UpdateLayout()
 end
 
-hook.Add("InitPostEntity", "MW2022MapInit", function() ply = LocalPlayer() end)
+hook.Add("InitPostEntity", "MW2022MapInit", function()
+    ply = LocalPlayer()
+
+    if !radar then return end
+    radar:SetHeights(GMinimap.World:GetHeights())
+    radar:UpdateLayout()
+end)
 
 MW2022HUD.Minimap.UpdateLayout()
 
