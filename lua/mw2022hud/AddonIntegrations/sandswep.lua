@@ -29,7 +29,9 @@ extendedHandler.GetCustomWeaponData = function(wep)
         wep:GetPrimaryAmmoType(),   -- if you're using a weapon with custom data just return anything but -1 here to have hud treat as gun
         wep:GetGLDef() and wep:GetGLDef() or -1,
         wep:GetCalibre().Name,
-        wep.Secondary.Ammo
+        wep.Secondary.Ammo,
+        -1,
+        -1
 end
 
 MW2022HUD.WeaponExtensions.AddHandler("sandswep", isSandSwep, extendedHandler)
