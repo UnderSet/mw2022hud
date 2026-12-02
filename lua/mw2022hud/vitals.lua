@@ -20,6 +20,9 @@ local plyColorHSVCache = {}
 
 local localPlyNum = 1
 
+local moneySources = {} -- money data sources functions (aka: functions we can use to get how much money a player has)
+local activeMoneySource = false -- which function in moneySources we should be running; false to nope out
+
 local locPlyOnly = LocalPlayer() and {LocalPlayer()} or {}
 
 MW2022HUD.Vitals.Draw = function()
@@ -64,7 +67,7 @@ MW2022HUD.Vitals.Draw = function()
                 surface.DrawRect(MW2022HUD.LeftMargin + 65 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 55 * MW2022HUD.Scale,
                     barlen * math.min(v:Health() / v:GetMaxHealth(), 1), 3 * MW2022HUD.Scale)
 
-                draw.SimpleTextOutlined("$0", "MW2022AmmoSmall", MW2022HUD.LeftMargin + (v == ply and 239 or 199) * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
+                draw.SimpleTextOutlined(MW2022HUD.GetMoney(v), "MW2022AmmoSmall", MW2022HUD.LeftMargin + (v == ply and 239 or 199) * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
                     color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
             end
 
@@ -91,6 +94,21 @@ MW2022HUD.Vitals.Draw = function()
             draw.SimpleTextOutlined(ply.GetArmorPlates and ply:GetArmorPlates() or GetConVar("wz_armorsys_armorplates_maxcarry") and ply:GetAmmoCount("WZ_ARMORPLATE") or "0", "MW2022AmmoSmall",
                 MW2022HUD.LeftMargin + 357 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 69 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
         end
+    end
+end
+
+MW2022HUD.AddMoneyHandler = function(name, func)
+    moneySources[name] = func
+end
+
+MW2022HUD.SetMoneyHandler = function(name)
+    activeMoneySource = name
+end
+
+MW2022HUD.GetMoney = function(ply)
+    if !activeMoneySource then return ""
+    else
+        return string.format("$%s", moneySources[name](ply))
     end
 end
 
