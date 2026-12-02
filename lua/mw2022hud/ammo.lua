@@ -108,7 +108,9 @@ MW2022HUD.Ammo.SetupWeaponData = function()
         weaponData.AmmoType,
         weaponData.AmmoTypeAlt,
         weaponData.AmmoTypeName,
-        weaponData.AmmoTypeAltName = MW2022HUD.WeaponExtensions.GetCustomWeaponData(MW2022HUD.Weapon)
+        weaponData.AmmoTypeAltName,
+        weaponData.AkimboMag,
+        weaponData.AkimboMaxMag = MW2022HUD.WeaponExtensions.GetCustomWeaponData(MW2022HUD.Weapon)
 
         weaponData.TotalAmmo = weaponData.CurrentMag + weaponData.Reserve
         weaponData.TotalAmmoAlt = weaponData.CurrentMagAlt + weaponData.ReserveAlt
@@ -126,6 +128,8 @@ MW2022HUD.Ammo.SetupWeaponData = function()
 
         weaponData.TotalAmmo = weaponData.CurrentMag + weaponData.Reserve
         weaponData.TotalAmmoAlt = weaponData.CurrentMagAlt + weaponData.ReserveAlt
+
+        weaponData.AkimboMag, weaponData.AkimboMaxMag = MW2022HUD.WeaponExtensions.GetAkimboMag(MW2022HUD.Weapon)
 
         -- the reason for this...deranged chicanery is that string.format throws a fit with a null string, and also we want it to NOT go thru string.format if not an ammo type
         --   (e.g. melee)
@@ -260,6 +264,14 @@ MW2022HUD.Ammo.Draw = function()
             weaponData.CurrentMag >= weaponData.MaxMag * 0.3 and color_white or LowRed, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
         draw.SimpleTextOutlined(weaponData.Reserve, "MW2022AmmoSmall", MW2022HUD.RightMargin - 160 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 91 * MW2022HUD.Scale,
             weaponData.Reserve > 0 and ReserveGray or LowRed, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+
+        if weaponData.AkimboMaxMag != -1 then
+            surface.SetDrawColor(255,255,255)
+            surface.DrawRect(MW2022HUD.RightMargin - 205 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 126 * MW2022HUD.Scale, 2 * MW2022HUD.Scale, 36 * MW2022HUD.Scale)
+
+            draw.SimpleTextOutlined(weaponData.AkimboMag, "MW2022AmmoLarge", MW2022HUD.RightMargin - 221 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 131 * MW2022HUD.Scale,
+                weaponData.AkimboMag >= weaponData.AkimboMaxMag * 0.3 and color_white or LowRed, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+        end
     end
 
     if weaponData.FireModeSupport then
@@ -338,7 +350,7 @@ MW2022HUD.Ammo.Draw = function()
         draw.SimpleTextOutlined("NO AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowRed, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
     elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 and weaponData.Reserve <= 0 then
         draw.SimpleTextOutlined("LOW AMMO", "MW2022AmmoNotice", MW2022HUD.ScreenWidth / 2, MW2022HUD.ScreenHeight / 2 + 90 * MW2022HUD.Scale, LowYellow, TEXT_ALIGN_CENTER, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
-    elseif weaponData.CurrentMag < weaponData.MaxMag * 0.3 then
+    elseif (weaponData.CurrentMag < weaponData.MaxMag * 0.3) or (weaponData.AkimboMaxMag != -1 and weaponData.AkimboMag < weaponData.AkimboMaxMag * 0.3) then
         local reloadkey = string.upper(input.LookupBinding("+reload") or "???")
 
         surface.SetFont("MW2022Keybinds")

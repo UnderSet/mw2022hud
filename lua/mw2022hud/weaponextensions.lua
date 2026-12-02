@@ -75,5 +75,13 @@ MW2022HUD.WeaponExtensions.GetCustomWeaponData = function(wep)
     local curWepBase = wepBase[wep:GetClass()]
     return extendedDataHandlers[curWepBase].GetCustomWeaponData(wep)
 end
+MW2022HUD.WeaponExtensions.GetAkimboMag = function(wep)
+    local curWepBase = wepBase[wep:GetClass()]
+    if curWepBase and extendedDataHandlers[curWepBase].GetAkimboMag then
+        return extendedDataHandlers[curWepBase].GetAkimboMag(wep)
+    else
+        return -1, -1
+    end
+end
 
 MW2022HUD.MsgC(Color(191,191,191), "Module loaded: Weapon base extensions\n")
