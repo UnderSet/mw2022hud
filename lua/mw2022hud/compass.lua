@@ -44,15 +44,15 @@ MW2022HUD.Compass.Draw = function()
     surface.DrawTexturedRect(0, 0, CompassLength * MW2022HUD.CompassScale, 40 * MW2022HUD.CompassScale)
     for i=1,360 do
         surface.SetDrawColor(color_white)
-        surface.DrawRect((640 - math.floor(math.AngleDifference(dir, i) * 13.6)) * MW2022HUD.CompassScale, 37 * MW2022HUD.CompassScale, 1, 3)
+        surface.DrawRect((CompassLength / 2 - math.floor(math.AngleDifference(dir, i) * 13.6)) * MW2022HUD.CompassScale, 37 * MW2022HUD.CompassScale, 1, 3)
     end
     for i=1,#CompassAngles do
         draw.DrawText(CompassAnglesText[i], CompassAngles[i] % 45 == 0 and "MW2022CompassAngles" or "MW2022CompassAnglesSmall",
-            (640 - math.floor(math.AngleDifference(dir, CompassAngles[i]) * 13.6)) * MW2022HUD.CompassScale,
+            (CompassLength / 2 - math.floor(math.AngleDifference(dir, CompassAngles[i]) * 13.6)) * MW2022HUD.CompassScale,
             (6 + (CompassAngles[i] % 45 == 0 and 6 or 12)) * MW2022HUD.CompassScale, color_white, TEXT_ALIGN_CENTER)
 
         surface.SetDrawColor(color_white)
-        surface.DrawRect((640 - math.floor(math.AngleDifference(dir, CompassAngles[i]) * 13.6)) * MW2022HUD.CompassScale,
+        surface.DrawRect((CompassLength / 2 - math.floor(math.AngleDifference(dir, CompassAngles[i]) * 13.6)) * MW2022HUD.CompassScale,
             34 * MW2022HUD.CompassScale, 1, 6)
     end
     render.SetWriteDepthToDestAlpha(false)
