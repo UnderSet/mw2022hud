@@ -8,9 +8,12 @@ MW2022HUD.Materials.ArmorOutline = Material("iw9ui/hud_icon_armor_outline.png", 
 MW2022HUD.Materials.PlayerNumBacking = Material("mw2022/playernum_backing.png", "smooth")
 
 local LowRed = Color(201,73,0)
-local OutlineBlack = Color(66,66,66,55)
+local OutlineBlack = Color(24,24,24,128)
 local BarBacking = Color(48,48,48,128)
 local ArmorColor = Color(115,39,203)
+
+local OutlineSize = 1.5 * MW2022HUD.Scale
+local OutlineSizeAlternate = MW2022HUD.Scale
 
 local plyColor = GetConVar("cl_playercolor") and Vector(GetConVar("cl_playercolor"):GetString()):ToColor() or Color(255,255,255)
 local plyColorHSVValue = select(3, plyColor:ToHSV())
@@ -52,7 +55,7 @@ MW2022HUD.Vitals.Draw = function()
                     plyColorHSVCache[v] = {plyColorCache[v]:ToHSV()}
                 end
                 draw.SimpleTextOutlined(v:Nick(), "MW2022PlayerName", MW2022HUD.LeftMargin + 64 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 93 * MW2022HUD.Scale,
-                    plyColorCache[v], TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1, BarBacking)
+                    plyColorCache[v], TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSizeAlternate, OutlineBlack)
                 surface.SetMaterial(MW2022HUD.Materials.PlayerNumBacking)
                 surface.SetDrawColor(BarBacking)
                 surface.DrawTexturedRect(MW2022HUD.LeftMargin + 41 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 92 * MW2022HUD.Scale, 20 * MW2022HUD.Scale, 20 * MW2022HUD.Scale)
@@ -68,7 +71,7 @@ MW2022HUD.Vitals.Draw = function()
                     barlen * math.min(v:Health() / v:GetMaxHealth(), 1), 3 * MW2022HUD.Scale)
 
                 draw.SimpleTextOutlined(MW2022HUD.GetMoney(v), "MW2022AmmoSmall", MW2022HUD.LeftMargin + (v == ply and 239 or 199) * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
-                    color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+                    color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSize, OutlineBlack)
             end
 
             render.SetScissorRect(MW2022HUD.LeftMargin + 64 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
@@ -92,7 +95,7 @@ MW2022HUD.Vitals.Draw = function()
             surface.DrawTexturedRect(MW2022HUD.LeftMargin + 334 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 71 * MW2022HUD.Scale, 25 * MW2022HUD.Scale, 25 * MW2022HUD.Scale)
 
             draw.SimpleTextOutlined(ply.GetArmorPlates and ply:GetArmorPlates() or GetConVar("wz_armorsys_armorplates_maxcarry") and ply:GetAmmoCount("WZ_ARMORPLATE") or "0", "MW2022AmmoSmall",
-                MW2022HUD.LeftMargin + 357 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 69 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
+                MW2022HUD.LeftMargin + 357 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 69 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSize, OutlineBlack)
         end
     end
 end
