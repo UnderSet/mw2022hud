@@ -8,9 +8,10 @@ MW2022HUD.Materials.ArmorOutline = Material("iw9ui/hud_icon_armor_outline.png", 
 MW2022HUD.Materials.PlayerNumBacking = Material("mw2022/playernum_backing.png", "smooth")
 
 local LowRed = Color(201,73,0)
-local OutlineBlack = Color(24,24,24,128)
+local OutlineBlack = Color(66,66,66,55)
+local NameOutlineBlack = Color(24,24,24,128) -- used for player name (Noto Sans) which for some reason looks weird/hard to read
 local BarBacking = Color(48,48,48,128)
-local ArmorColor = Color(115,39,203)
+local ArmorColor = Color(131,44,231)
 
 local OutlineSize = 1.5 * MW2022HUD.Scale
 local OutlineSizeAlternate = MW2022HUD.Scale
@@ -55,7 +56,7 @@ MW2022HUD.Vitals.Draw = function()
                     plyColorHSVCache[v] = {plyColorCache[v]:ToHSV()}
                 end
                 draw.SimpleTextOutlined(v:Nick(), "MW2022PlayerName", MW2022HUD.LeftMargin + 64 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 93 * MW2022HUD.Scale,
-                    plyColorCache[v], TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSizeAlternate, OutlineBlack)
+                    plyColorCache[v], TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSizeAlternate, NameOutlineBlack)
                 surface.SetMaterial(MW2022HUD.Materials.PlayerNumBacking)
                 surface.SetDrawColor(BarBacking)
                 surface.DrawTexturedRect(MW2022HUD.LeftMargin + 41 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 92 * MW2022HUD.Scale, 20 * MW2022HUD.Scale, 20 * MW2022HUD.Scale)
@@ -73,6 +74,11 @@ MW2022HUD.Vitals.Draw = function()
                 draw.SimpleTextOutlined(MW2022HUD.GetMoney(v), "MW2022AmmoSmall", MW2022HUD.LeftMargin + (v == ply and 239 or 199) * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
                     color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, OutlineSize, OutlineBlack)
             end
+
+            surface.SetMaterial(MW2022HUD.Materials.ArmorBar)
+            surface.SetDrawColor(BarBacking)
+            surface.DrawTexturedRect(MW2022HUD.LeftMargin + 65 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 70 * MW2022HUD.Scale,
+                armorw, 14 * MW2022HUD.Scale)
 
             render.SetScissorRect(MW2022HUD.LeftMargin + 64 * MW2022HUD.Scale, MW2022HUD.BottomMargin - vertshift - 72 * MW2022HUD.Scale,
                 MW2022HUD.LeftMargin + 64 * MW2022HUD.Scale + armorw * math.min(v:Armor() / v:GetMaxArmor(), 1), MW2022HUD.BottomMargin - vertshift - 52 * MW2022HUD.Scale, true)
