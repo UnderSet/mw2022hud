@@ -61,6 +61,9 @@ hook.Add("PopulateToolMenu", "MW2022HUD_SpawnMenu", function()
         panel:ControlHelp("Enable score display. Requires support from other addons or gamemodes.\n- \"Always\" will show gamemode icon and name at all times.\n- \"While Active\" will only display when an addon or gamemode is actively trying to display scores through this HUD.")
         -- note to fellow addon makers peeking here: integration with Beatrun is included as a template! copy and hack that away if you wish to make your addon supported!
 
+        panel:CheckBox("Killfeed", "MW2022HUD_EnableKillfeed")
+        panel:ControlHelp("Enable the killfeed.\n- Turning this off will hide the killfeed entirely, not show the default one.")
+
         local bounds = vgui.Create("DForm")
         panel:AddItem(bounds)
         bounds:SetName("HUD Bounds Settings")

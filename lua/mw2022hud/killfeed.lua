@@ -8,6 +8,8 @@ local SelfColor = Color(255,255,0) -- color used for LocalPlayer (hence self)
 local vertshift = 0
 
 MW2022HUD.Killfeed.Draw = function()
+    if !MW2022HUD.EnableKillfeed:GetBool() then return end
+
     local localnick = LocalPlayer():Nick()
 
     for i=1,#MW2022HUD.Killfeed.Kills do
