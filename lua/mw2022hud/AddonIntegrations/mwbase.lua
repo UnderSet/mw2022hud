@@ -15,5 +15,10 @@ extendedHandler.GetFiremode = function(wep)
     return true, firemode, firetype, safety, ubgl
 end
 
+extendedHandler.GetAkimboMag = function(wep)
+    if !wep:IsAkimbo() then return -1, -1 end
+    return wep:Clip2(), wep:GetMaxClip1()
+end
+
 MW2022HUD.WeaponExtensions.AddHandler("mg_base", IsWeaponMWB, extendedHandler)
 MW2022HUD.MsgC(Color(191,191,191), "Weapon base extension loaded: Modern Warfare Base\n")
