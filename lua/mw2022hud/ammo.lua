@@ -298,7 +298,7 @@ MW2022HUD.Ammo.Draw = function()
         surface.SetMaterial(MW2022HUD.Materials.FireGroups[weaponData.FireType][1])
         surface.DrawTexturedRect(MW2022HUD.RightMargin - 287 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 66 * MW2022HUD.Scale, 30 * MW2022HUD.Scale, 30 * MW2022HUD.Scale)
         
-        if weaponData.AmmoTypeAlt != -1 then
+        if weaponData.AmmoTypeAlt != -1 and weaponData.AkimboMaxMag == -1 then
             surface.SetDrawColor(color_white)
             surface.SetMaterial(MW2022HUD.Materials.FireGroups[1][1])
             surface.DrawTexturedRect(MW2022HUD.RightMargin - 326 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 66 * MW2022HUD.Scale, 30 * MW2022HUD.Scale, 30 * MW2022HUD.Scale)
@@ -317,7 +317,7 @@ MW2022HUD.Ammo.Draw = function()
             
             draw.SimpleTextOutlined(weaponData.FireMode, "MW2022AmmoSmall", MW2022HUD.RightMargin - 249 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 62 * MW2022HUD.Scale, color_white, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
 
-            if weaponData.AmmoTypeAlt != -1 then
+            if weaponData.AmmoTypeAlt != -1 and weaponData.AkimboMaxMag == -1 then
                 draw.SimpleTextOutlined(weaponData.TotalAmmoAlt, "MW2022AmmoSmall", MW2022HUD.RightMargin - 335 * MW2022HUD.Scale, MW2022HUD.BottomMargin - 62 * MW2022HUD.Scale, color_white, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
             end
         end
