@@ -270,7 +270,7 @@ MW2022HUD.Score.AddSource = function(name, isCustomDrawOverride, func, funcExten
 end
 
 MW2022HUD.Score.SetActiveSource = function(name)
-    if ActiveScoreSource and name then
+    if ActiveScoreSource and name and ActiveScoreSource != name then
         MW2022HUD.DebugMsgC(Color(255,0,0), "score.lua: Cannot set a score source while one is already active!\n")
         return
     end
