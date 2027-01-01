@@ -125,8 +125,8 @@ MW2022HUD.Score.Draw = function()
     
     if !ActiveScoreSource then return end
 
-    if ScoreSources[ActiveScoreSource].customDraw then
-        -- some gamemodes have special integrations that don't use the regular scorebars
+    if ScoreSources[ActiveScoreSource].customDrawOverride then
+        -- some gamemodes have special integrations that don't use the regular scorebars at all
         ScoreSources[ActiveScoreSource].func()
     else
         -- THESE ARE NOT WHAT YOU THINK THEY ARE.
@@ -254,11 +254,19 @@ MW2022HUD.Score.Draw = function()
             render.SetStencilEnable(false)
             render.SetScissorRect(0,0,0,0,false)
         end
+
+        if ScoreSources[ActiveScoreSource].funcExtendDraw then
+            -- these two are passed as X and Y coordinates so you don't have to calculate margins and stuff yourself
+            ScoreSources[ActiveScoreSource].funcExtendDraw(
+                MW2022HUD.LeftMargin + 55 * MW2022HUD.Scale,
+                MW2022HUD.TopMargin + (FFAPos and 420 or 380) * MW2022HUD.Scale
+            )
+        end
     end
 end
 
-MW2022HUD.Score.AddSource = function(name, isCustomDraw, func)
-    ScoreSources[name] = {["func"] = func, ["customDraw"] = isCustomDraw}
+MW2022HUD.Score.AddSource = function(name, isCustomDrawOverride, func, funcExtendDraw)
+    ScoreSources[name] = {["func"] = func, ["funcExtendDraw"] = funcExtendDraw, ["customDrawOverride"] = isCustomDrawOverride}
 end
 
 MW2022HUD.Score.SetActiveSource = function(name)
@@ -288,16 +296,22 @@ end
 
 MW2022HUD.MsgC(Color(191,191,191), "Module loaded: Scores\n")
 
--- MW2022HUD.Score.AddSource("mw2022huddebug", false, function()
---     local MaxScore = 250
---     local AllyScore = math.Round(CurTime() % 10 * 100)
---     local EnemyScore = 1000 - AllyScore
---     local RemainingTime = 3600 - CurTime() % 3600
---     local FFAPos = false
---     local FFAEnemyLead = "thetunaaaa"
---     return MaxScore, AllyScore, EnemyScore, RemainingTime, FFAPos, FFAEnemyLead
--- end)
+-- MW2022HUD.Score.AddSource(
+--     "mw2022huddebug", 
+--     false, 
+--     function()
+--         local MaxScore = 1000
+--         local AllyScore = math.Round(CurTime() % 10 * 100)
+--         local EnemyScore = 1000 - AllyScore
+--         local RemainingTime = 3600 - CurTime() % 3600
+--         local FFAPos = 1
+--         local FFAEnemyLead = "thetunaaaa"
+--         return MaxScore, AllyScore, EnemyScore, RemainingTime, FFAPos, FFAEnemyLead
+--     end,
+--     function(x,y)
+--         draw.DrawText("INFECTED", "MW2022GamemodeTime", x, y, color_white, TEXT_ALIGN_LEFT)
+--     end
+-- )
 -- MW2022HUD.Score.SetActiveSource("mw2022huddebug")
 -- MW2022HUD.Score.SetActiveSource("mw2022huddebug")
 -- MW2022HUD.Score.SetGamemodeNameOverride("MWII HUD DEBUG")
--- PrintTable(ScoreSources)
