@@ -67,9 +67,6 @@ local function scoreSetupDM()
 	local isdeathmatch = GetGlobalBool("GM_DEATHMATCH")
 	local isdatatheft = GetGlobalBool("GM_DATATHEFT")
 
-	print(!(isdeathmatch or isdatatheft))
-	print(gmStartGraceTime - CurTime())
-
 	-- beatrun doesn't send net events or smth when gamemodes end so we do some jank shit
 	-- gmStartGraceTime provides a brief grace period where both isdeathmatch and isdatatheft is false for this gamemode ended check to not trip instantly
 	if !(isdeathmatch or isdatatheft) and CurTime() > gmStartGraceTime then
@@ -109,8 +106,6 @@ local function scoreSetupDM()
 		end
 	end
 
-	print(AllyScore)
-
 	return 0, AllyScore, EnemyScore, -1, FFAPos, IsValid(enemylead) and enemylead:Nick() or ""
 end
 
@@ -128,32 +123,36 @@ local function playerStateDraw(x, y)
 	draw.DrawText(text, "MW2022GamemodeTime", x + 3 * MW2022HUD.Scale, y, color_white, TEXT_ALIGN_LEFT)
 end
 
-local infectionStartReceiver = net.Receivers.infection_start
-local infectionEndReceiver = net.Receivers.infection_end
-local deathmatchStartReceiver = net.Receivers.deathmatch_start
-local dataTheftStartReceiver = net.Receivers.datatheft_start
+hook.Add("InitPostEntity", "MW2022IntegrationSetup-Beatrun", function()
+	local infectionStartReceiver = net.Receivers.infection_start
+	local infectionEndReceiver = net.Receivers.infection_end
+	local deathmatchStartReceiver = net.Receivers.deathmatch_start
+	local dataTheftStartReceiver = net.Receivers.datatheft_start
 
-net.Receive("Infection_Start", function(len, ply)
-	infectionStartReceiver(len, ply)
-	InfectionEnded = false
-	MW2022HUD.Score.SetActiveSource("beatrun-infection")
-	MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Infection")
-end)
-net.Receive("Infection_End", function(len, ply)
-	infectionEndReceiver(len, ply)
-	InfectionEnded = true
-end)
-net.Receive("Deathmatch_Start", function(len, ply)
-	deathmatchStartReceiver(len, ply)
-	gmStartGraceTime = CurTime() + 1
-	MW2022HUD.Score.SetActiveSource("beatrun-dm")
-	MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Deathmatch")
-end)
-net.Receive("DataTheft_Start", function(len, ply)
-	dataTheftStartReceiver(len, ply)
-	gmStartGraceTime = CurTime() + 1
-	MW2022HUD.Score.SetActiveSource("beatrun-dm")
-	MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Data Theft")
+	print("[MW2022HUD DEBUG]" .. tostring(net.Receivers.deathmatch_start))
+
+	net.Receive("Infection_Start", function(len, ply)
+		infectionStartReceiver(len, ply)
+		InfectionEnded = false
+		MW2022HUD.Score.SetActiveSource("beatrun-infection")
+		MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Infection")
+	end)
+	net.Receive("Infection_End", function(len, ply)
+		infectionEndReceiver(len, ply)
+		InfectionEnded = true
+	end)
+	net.Receive("Deathmatch_Start", function(len, ply)
+		deathmatchStartReceiver(len, ply)
+		gmStartGraceTime = CurTime() + 1
+		MW2022HUD.Score.SetActiveSource("beatrun-dm")
+		MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Deathmatch")
+	end)
+	net.Receive("DataTheft_Start", function(len, ply)
+		dataTheftStartReceiver(len, ply)
+		gmStartGraceTime = CurTime() + 1
+		MW2022HUD.Score.SetActiveSource("beatrun-dm")
+		MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Data Theft")
+	end)
 end)
 
 MW2022HUD.Score.AddSource("beatrun-infection", false, scoreSetupInfection, playerStateDraw)
