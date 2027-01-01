@@ -45,7 +45,7 @@ surface.CreateFont("MW2022GamemodeTime", {
     weight = 15,
 })
 surface.CreateFont("MW2022ScoreWinning", {
-    font = "Bahnschrift Condensed",
+    font = "Bahnschrift SemiLight Condensed",
     size = 46 * MW2022HUD.Scale,
     weight = 15,
 })
