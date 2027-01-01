@@ -1,7 +1,4 @@
-local isinfection = GetGlobalBool("GM_INFECTION")
-local isdatatheft = GetGlobalBool("GM_DATATHEFT")
-local isdeathmatch = GetGlobalBool("GM_DEATHMATCH")
-local enemylead = nil
+local gmStartGraceTime = 0
 
 local function playersort(a, b)
 	if isdatatheft then
@@ -25,7 +22,7 @@ local EnemyColor = Color(162,24,0)
 local function scoreSetupInfection()
 	local ply = LocalPlayer()
 
-	isinfection = GetGlobalBool("GM_INFECTION")
+	local isinfection = GetGlobalBool("GM_INFECTION")
 
 	-- ...don't ask me but the way beatrun is designed, the server DOES NOT send an "infection ended" net event or smth
 	-- this is the best I can think of and I am fucking sorry
@@ -49,8 +46,6 @@ local function scoreSetupInfection()
 
 	local InfectionEndTime = enemyscore < #allply and Infection_EndTime or CurTime()
 
-	local FFAPos = false
-	local FFAEnemyLead = ""
     local MaxScore = #allply
 	local AllyScore = #allply - enemyscore
     local EnemyScore = enemyscore
@@ -63,10 +58,64 @@ local function scoreSetupInfection()
 		AllyScore, EnemyScore = EnemyScore, AllyScore
 	end
 
-	return MaxScore, AllyScore, EnemyScore, RemainingTime, FFAPos, FFAEnemyLead
+	return MaxScore, AllyScore, EnemyScore, RemainingTime, false, ""
+end
+
+local function scoreSetupDM()
+	local ply = LocalPlayer()
+
+	local isdeathmatch = GetGlobalBool("GM_DEATHMATCH")
+	local isdatatheft = GetGlobalBool("GM_DATATHEFT")
+
+	print(!(isdeathmatch or isdatatheft))
+	print(gmStartGraceTime - CurTime())
+
+	-- beatrun doesn't send net events or smth when gamemodes end so we do some jank shit
+	-- gmStartGraceTime provides a brief grace period where both isdeathmatch and isdatatheft is false for this gamemode ended check to not trip instantly
+	if !(isdeathmatch or isdatatheft) and CurTime() > gmStartGraceTime then
+		MW2022HUD.Score.SetActiveSource(false)
+		MW2022HUD.Score.SetGamemodeNameOverride(false)
+		return
+	end
+
+	local FFAPos = false
+	local AllyScore = isdatatheft and ply:GetNW2Int("DataBanked", 0) or ply:GetNW2Int("DeathmatchKills", 0)
+    local EnemyScore = 0
+
+    local allply = allply or player.GetAll()
+    local displayPlayers = {}
+	table.sort(allply, playersort)
+
+	for _, p in ipairs(allply) do
+		if !IsValid(p) then continue end
+		table.insert(displayPlayers, p)
+	end
+
+	local enemylead = nil
+
+	if displayPlayers[1] == LocalPlayer() and IsValid(displayPlayers[2]) then
+		enemylead = displayPlayers[2]
+		EnemyScore = (isdatatheft and displayPlayers[2]:GetNW2Int("DataBanked", 0))
+			or displayPlayers[2]:GetNW2Int("DeathmatchKills", 0)
+		FFAPos = 1
+	else
+		enemylead = displayPlayers[1]
+		EnemyScore = (isdatatheft and displayPlayers[1]:GetNW2Int("DataBanked", 0))
+			or displayPlayers[1]:GetNW2Int("DeathmatchKills", 0)
+		for k, v in ipairs(displayPlayers) do
+			if v == LocalPlayer() then
+				FFAPos = k
+			end
+		end
+	end
+
+	print(AllyScore)
+
+	return 0, AllyScore, EnemyScore, -1, FFAPos, IsValid(enemylead) and enemylead:Nick() or ""
 end
 
 local function playerStateDraw(x, y)
+	if !GetGlobalBool("GM_INFECTION") then return end
 	local isInfected = LocalPlayer():GetNW2Bool("Infected") 
 	
 	local text = isInfected and "INFECTED" or "SURVIVOR"
@@ -81,6 +130,8 @@ end
 
 local infectionStartReceiver = net.Receivers.infection_start
 local infectionEndReceiver = net.Receivers.infection_end
+local deathmatchStartReceiver = net.Receivers.deathmatch_start
+local dataTheftStartReceiver = net.Receivers.datatheft_start
 
 net.Receive("Infection_Start", function(len, ply)
 	infectionStartReceiver(len, ply)
@@ -92,8 +143,21 @@ net.Receive("Infection_End", function(len, ply)
 	infectionEndReceiver(len, ply)
 	InfectionEnded = true
 end)
+net.Receive("Deathmatch_Start", function(len, ply)
+	deathmatchStartReceiver(len, ply)
+	gmStartGraceTime = CurTime() + 1
+	MW2022HUD.Score.SetActiveSource("beatrun-dm")
+	MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Deathmatch")
+end)
+net.Receive("DataTheft_Start", function(len, ply)
+	dataTheftStartReceiver(len, ply)
+	gmStartGraceTime = CurTime() + 1
+	MW2022HUD.Score.SetActiveSource("beatrun-dm")
+	MW2022HUD.Score.SetGamemodeNameOverride("Beatrun: Data Theft")
+end)
 
-MW2022HUD.Score.AddSource("beatrun-infection", false, scoreSetup, playerStateDraw)
+MW2022HUD.Score.AddSource("beatrun-infection", false, scoreSetupInfection, playerStateDraw)
+MW2022HUD.Score.AddSource("beatrun-dm", false, scoreSetupDM, nil)
 
 MW2022HUD.MsgC(Color(191,191,191), "Score source set up: Beatrun (Infection)\n")
 
