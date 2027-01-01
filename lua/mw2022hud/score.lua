@@ -184,8 +184,8 @@ MW2022HUD.Score.Draw = function()
             render.SetScissorRect(0,0,0,0,false)
         else
             -- These calculate how close a team is to the score limit
-            local AllyScoreRatio = 1 - AllyScore / MaxScore
-            local EnemyScoreRatio = 1 - EnemyScore / MaxScore
+            local AllyScoreRatio = math.Clamp(1 - AllyScore / MaxScore, 0, 1)
+            local EnemyScoreRatio = math.Clamp(1 - EnemyScore / MaxScore, 0, 1)
 
             draw.SimpleTextOutlined(ScoreBalance == 1 and "WINNING" or ScoreBalance == 0 and "TIED" or "LOSING", "MW2022ScoreState",
                 MW2022HUD.LeftMargin + 240 * MW2022HUD.Scale, MW2022HUD.TopMargin + 288 * MW2022HUD.Scale,
