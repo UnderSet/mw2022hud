@@ -129,9 +129,6 @@ MW2022HUD.Score.Draw = function()
         -- some gamemodes have special integrations that don't use the regular scorebars at all
         ScoreSources[ActiveScoreSource].func()
     else
-        -- THESE ARE NOT WHAT YOU THINK THEY ARE.
-        local AllyScoreRatio = 1 - AllyScore / MaxScore
-        local EnemyScoreRatio = 1 - EnemyScore / MaxScore
         local ScoreBalance = AllyScore > EnemyScore and 1
             or AllyScore == EnemyScore and 0
             or -1
@@ -186,6 +183,10 @@ MW2022HUD.Score.Draw = function()
             render.SetStencilEnable(false)
             render.SetScissorRect(0,0,0,0,false)
         else
+            -- These calculate how close a team is to the score limit
+            local AllyScoreRatio = 1 - AllyScore / MaxScore
+            local EnemyScoreRatio = 1 - EnemyScore / MaxScore
+
             draw.SimpleTextOutlined(ScoreBalance == 1 and "WINNING" or ScoreBalance == 0 and "TIED" or "LOSING", "MW2022ScoreState",
                 MW2022HUD.LeftMargin + 240 * MW2022HUD.Scale, MW2022HUD.TopMargin + 288 * MW2022HUD.Scale,
                 ScoreBalance == 1 and WinningColor or ScoreBalance == 0 and color_white or LosingColor, TEXT_ALIGN_RIGHT, TEXT_ALIGN_TOP, 1.5, OutlineBlack)
