@@ -4,7 +4,7 @@ local ActiveScoreSource = false
 local ScoreSources = {}
 
 local GamemodeName = gmod.GetGamemode() and gmod.GetGamemode().Name or ""
-local OverrideGamemodeName = "" -- override shown gamemode name, useful for say, Beatrun; set to "" (like here) to disable
+local OverrideGamemodeName = false -- override shown gamemode name, useful for say, Beatrun; set to false to disable
 
 local GamemodeIconRT = GetRenderTarget("MW5GamemodeIcon", 256, 256)
 local GamemodeIconRTMat = CreateMaterial( 
@@ -120,7 +120,7 @@ MW2022HUD.Score.Draw = function()
     surface.SetDrawColor(255,255,255,128)
     surface.DrawTexturedRect(MW2022HUD.LeftMargin - 65 * MW2022HUD.Scale, MW2022HUD.TopMargin + 255 * MW2022HUD.Scale, 135 * MW2022HUD.Scale, 135 * MW2022HUD.Scale)
 
-    draw.SimpleText(string.upper("// " .. (OverrideGamemodeName != "" and OverrideGamemodeName or GamemodeName)),
+    draw.SimpleText(string.upper("// " .. (OverrideGamemodeName or GamemodeName)),
         "MW2022GamemodeName", MW2022HUD.LeftMargin + 25 * MW2022HUD.Scale, MW2022HUD.TopMargin + 246 * MW2022HUD.Scale, GamemodeGray, TEXT_ALIGN_LEFT, TEXT_ALIGN_TOP)
     
     if !ActiveScoreSource then return end
